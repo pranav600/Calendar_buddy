@@ -410,3 +410,4 @@ function renderDashboard({ dbConnected, version, environment }) {
 }
 
 module.exports = renderDashboard;
+
