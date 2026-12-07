@@ -5,6 +5,8 @@ const passport = require("passport");
 const cors = require("cors");
 const mongoose = require("mongoose");
 const authRoutes = require("./routes/auth");
+const renderDashboard = require("./views/dashboard");
+const { version } = require("./package.json");
 require("./passport");
 
 // Connect to MongoDB
@@ -50,8 +52,24 @@ app.use("/auth", authRoutes);
 app.use("/events", require("./routes/events"));
 app.use("/user", require("./routes/user"));
 
-// Health check
-app.get("/", (req, res) => res.send("🟢 Calendar Buddy API is running"));
+// Health check & API Dashboard
+app.get("/", (req, res) => {
+  const dbConnected = mongoose.connection.readyState === 1;
+  const environment =
+    process.env.NODE_ENV === "development" ? "Development" : "Production";
+  res.send(renderDashboard({ dbConnected, version, environment }));
+});
+
+app.get("/health", (req, res) => {
+  const dbConnected = mongoose.connection.readyState === 1;
+  res.json({
+    status: "Online",
+    version,
+    database: dbConnected ? "Connected" : "Disconnected",
+    environment:
+      process.env.NODE_ENV === "development" ? "Development" : "Production",
+  });
+});
 
 const PORT = process.env.PORT || 5001;
 
