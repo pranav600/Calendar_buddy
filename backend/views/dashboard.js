@@ -1,8 +1,8 @@
 function renderDashboard({ dbConnected, version, environment }) {
   const dbStatus = dbConnected ? "Connected" : "Disconnected";
-  const dbColor = dbConnected ? "#34d399" : "#f87171";
+  const dbColor = dbConnected ? "#3493d3ff" : "#f87171";
   const badgeText = dbConnected ? "OPERATIONAL" : "DEGRADED";
-  const badgeColor = dbConnected ? "#34d399" : "#fbbf24";
+  const badgeColor = dbConnected ? "#3493d3ff" : "#fbbf24";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -59,7 +59,7 @@ function renderDashboard({ dbConnected, version, environment }) {
     .brand-icon {
       width: 28px;
       height: 28px;
-      color: #34d399;
+      color: #3499d3ff;
       flex-shrink: 0;
     }
 
@@ -184,7 +184,7 @@ function renderDashboard({ dbConnected, version, environment }) {
 
     .method-post {
       background: rgba(52, 211, 153, 0.14);
-      color: #34d399;
+      color: #3499d3ff;
     }
 
     .path {
@@ -225,7 +225,7 @@ function renderDashboard({ dbConnected, version, environment }) {
     }
 
     .health-value.online {
-      color: #34d399;
+      color: #3499d3ff;
     }
 
     .cta-btn {
@@ -246,7 +246,7 @@ function renderDashboard({ dbConnected, version, environment }) {
     }
 
     .cta-btn:hover {
-      background: #34d399;
+      background: #3499d3ff;
     }
 
     .cta-btn:active {
@@ -390,9 +390,9 @@ function renderDashboard({ dbConnected, version, environment }) {
         const ms = Math.round(performance.now() - start);
 
         statusEl.textContent = "Online";
-        statusEl.style.color = "#34d399";
+        statusEl.style.color = "#3493d3ff";
         dbEl.textContent = data.database;
-        dbEl.style.color = data.database === "Connected" ? "#34d399" : "#f87171";
+        dbEl.style.color = data.database === "Connected" ? "#3493d3ff" : "#f87171";
         badgeEl.textContent = data.database === "Connected" ? "OPERATIONAL" : "DEGRADED";
         btnText.textContent = "Connected (" + ms + "ms) - Test Again";
       } catch (err) {
